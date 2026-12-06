@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Владислав &amp; Анастасия — Приглашение на свадьбу</title>
+  <style>
+    /* =========================================================
+       ДИЗАЙН-ТОКЕНЫ: МИНИМАЛИСТИЧНЫЙ МОНОХРОМ
+       ========================================================= */
+    :root {
+      --bg: #F8F8F6;
+      --surface: #FFFFFF;
+      --surface-subtle: #F2F2EF;
+      --border: #DFDFDC;
+      --border-strong: #1A1A1A;
+      --text: #141414;
+      --muted: #595959;
+      --error: #B42318;
+      --error-bg: #FEF3F2;
+      --error-border: #FECDCA;
+      --radius-card: 16px;
+      --radius-input: 12px;
+      --radius-pill: 999px;
+      --font-serif: Georgia, "Times New Roman", "Liberation Serif", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --transition: 180ms ease;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    fieldset {
+      border: 0;
+      margin: 0;
+      padding: 0;
+      min-width: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .container--narrow {
+      max-width: 720px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================
+       ВЕРХНЯЯ НАВИГАЦИЯ
+       ========================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(255, 255, 255, 0.95);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .site-header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 56px;
+      gap: 12px;
+    }
+
+    .brand-monogram {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      letter-spacing: 0.14em;
+      font-weight: 400;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .site-nav a {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 8px 0;
+      transition: color var(--transition);
+    }
+
+    .site-nav a:hover {
+      color: var(--text);
+    }
+
+    .site-nav a.site-nav__cta {
+      color: var(--text);
+      border-bottom: 1px solid var(--text);
+      padding-bottom: 4px;
+    }
+
+    /* =========================================================
+       КНОПКИ
+       ========================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 28px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color var(--transition), color var(--transition), opacity var(--transition);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--text);
+      outline-offset: 2px;
+    }
+
+    .btn--primary {
+      background-color: var(--text);
+      color: var(--surface);
+    }
+
+    .btn--primary:hover {
+      background-color: #2E2E2E;
+    }
+
+    .btn--primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn--outline {
+      background-color: var(--surface);
+      color: var(--text);
+    }
+
+    .btn--outline:hover {
+      background-color: var(--text);
+      color: var(--surface);
+    }
+
+    .btn--full {
+      width: 100%;
+    }
+
+    .btn--sm {
+      min-height: 44px;
+      padding: 10px 18px;
+      font-size: 11px;
+    }
+
+    /* =========================================================
+       1. ПЕРВЫЙ ЭКРАН (HERO) И ТАЙМЕР
+       ========================================================= */
+    .hero {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 56px 0 64px;
+      text-align: center;
+    }
+
+    .hero__content {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .hero__eyebrow {
+      margin: 0 0 14px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .hero__title {
+      margin: 0 0 14px;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(36px, 9vw, 62px);
+      line-height: 1.1;
+      color: var(--text);
+    }
+
+    .hero__date {
+      margin: 0 0 32px;
+      font-size: 16px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .hero__date strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Блок обратного отсчета */
+    .countdown-wrap {
+      margin: 0 auto 36px;
+      max-width: 520px;
+    }
+
+    .countdown-wrap__caption {
+      margin: 0 0 12px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .countdown-card {
+      background-color: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-input);
+      padding: 16px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .countdown-card__value {
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 6vw, 38px);
+      line-height: 1.05;
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .countdown-card__label {
+      margin-top: 6px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .countdown-done {
+      padding: 18px 20px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-input);
+      background-color: var(--bg);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 20px;
+      color: var(--text);
+    }
+
+    /* =========================================================
+       ОБЩИЕ СЕКЦИИ
+       ========================================================= */
+    .section {
+      padding: 56px 0;
+    }
+
+    .section--white {
+      background-color: var(--surface);
+    }
+
+    .section--bordered {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section__header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .section__eyebrow {
+      margin: 0 0 8px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .section__title {
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(30px, 6vw, 42px);
+      line-height: 1.15;
+      color: var(--text);
+    }
+
+    .section__lead {
+      margin: 0 auto;
+      max-width: 540px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    /* =========================================================
+       2. ДЕТАЛИ ДНЯ (ДВЕ КАРТОЧКИ)
+       ========================================================= */
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .detail-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 24px 20px;
+    }
+
+    .detail-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .detail-card__step {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .status-badge__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--text);
+    }
+
+    .detail-card__title {
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 26px;
+      line-height: 1.2;
+    }
+
+    .detail-card__list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .detail-card__list strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .detail-card__notice {
+      margin: 8px 0 0;
+      padding: 14px;
+      background-color: var(--bg);
+      border: 1px dashed #B8B8B3;
+      border-radius: var(--radius-input);
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .detail-card__footer {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* =========================================================
+       3. АНКЕТА ГОСТЯ (RSVP)
+       ========================================================= */
+    .deadline-banner {
+      display: inline-block;
+      margin: 14px auto 0;
+      padding: 12px 20px;
+      background-color: var(--text);
+      color: var(--surface);
+      border-radius: var(--radius-input);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.5;
+      max-width: 560px;
+    }
+
+    .rsvp-card {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 24px 18px;
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .form-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .form-section--error {
+      padding: 12px;
+      margin: -12px;
+      background-color: var(--error-bg);
+      border: 1px solid var(--error-border);
+      border-radius: var(--radius-input);
+    }
+
+    .form-divider {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 0;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .field-label__req {
+      color: var(--error);
+      margin-left: 2px;
+    }
+
+    .field-hint {
+      margin: -4px 0 2px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .text-input {
+      width: 100%;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-input);
+      padding: 13px 14px;
+      font-size: 16px;
+      color: var(--text);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .text-input::placeholder {
+      color: #8C8C8C;
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--text);
+      box-shadow: 0 0 0 1px var(--text);
+    }
+
+    /* Кликабельные плитки (radio) */
+    .option-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .option-grid--2col {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .choice-tile {
+      display: block;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .choice-tile__box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 48px;
+      padding: 11px 14px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-input);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.35;
+      transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+      user-select: none;
+    }
+
+    .choice-tile:hover .choice-tile__box {
+      border-color: #9E9E99;
+    }
+
+    .choice-tile input:focus-visible + .choice-tile__box {
+      outline: 2px solid var(--text);
+      outline-offset: 2px;
+    }
+
+    .choice-tile input:checked + .choice-tile__box {
+      background-color: var(--text);
+      border-color: var(--text);
+      color: var(--surface);
+    }
+
+    /* Кликабельные чипы (checkbox) */
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .choice-chip {
+      display: inline-block;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .choice-chip__box {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 9px 15px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.3;
+      transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+      user-select: none;
+    }
+
+    .choice-chip--strong .choice-chip__box {
+      border-color: #9E9E99;
+      font-weight: 600;
+    }
+
+    .choice-chip:hover .choice-chip__box {
+      border-color: #9E9E99;
+    }
+
+    .choice-chip input:focus-visible + .choice-chip__box {
+      outline: 2px solid var(--text);
+      outline-offset: 2px;
+    }
+
+    .choice-chip input:checked + .choice-chip__box {
+      background-color: var(--text);
+      border-color: var(--text);
+      color: var(--surface);
+    }
+
+    /* Ошибки валидации */
+    .error-banner {
+      background-color: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error);
+      border-radius: var(--radius-input);
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .field-error {
+      margin: 0;
+      font-size: 13px;
+      color: var(--error);
+      font-weight: 500;
+    }
+
+    /* =========================================================
+       ЭКРАН БЛАГОДАРНОСТИ И СВОДКА ОТВЕТОВ
+       ========================================================= */
+    .thank-you {
+      text-align: center;
+      padding: 28px 18px;
+    }
+
+    .thank-you__check {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background-color: var(--text);
+      color: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .thank-you__title {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 30px;
+      line-height: 1.2;
+    }
+
+    .thank-you__text {
+      margin: 0 auto 22px;
+      max-width: 480px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .demo-pill {
+      display: inline-block;
+      margin-bottom: 18px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .summary-card {
+      text-align: left;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-input);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .summary-card__title {
+      margin: 0 0 12px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .summary-list {
+      margin: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .summary-list__item {
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--surface-subtle);
+    }
+
+    .summary-list__item dt {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .summary-list__item dd {
+      margin: 2px 0 0;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .json-details {
+      text-align: left;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-input);
+      padding: 12px 16px;
+      margin-bottom: 24px;
+    }
+
+    .json-details summary {
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .json-details__pre {
+      margin: 12px 0;
+      padding: 12px;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 12px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--text);
+    }
+
+    .json-details__actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .link-btn {
+      background: none;
+      border: 0;
+      padding: 4px 0;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .copy-status {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* =========================================================
+       ПОДВАЛ
+       ========================================================= */
+    .site-footer {
+      padding: 36px 0;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      background-color: var(--bg);
+    }
+
+    .site-footer__text {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    /* =========================================================
+       АДАПТИВНОСТЬ ДЛЯ ПЛАНШЕТОВ И ПК
+       ========================================================= */
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 24px;
+      }
+
+      .hero {
+        padding: 76px 0 84px;
+      }
+
+      .countdown-grid {
+        gap: 14px;
+      }
+
+      .countdown-card {
+        padding: 20px 12px;
+      }
+
+      .section {
+        padding: 72px 0;
+      }
+
+      .details-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+
+      .detail-card {
+        padding: 28px 26px;
+      }
+
+      .rsvp-card {
+        padding: 34px 32px;
+      }
+
+      .option-grid--3col {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .option-grid--5col {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .summary-list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================
+       ШАПКА САЙТА
+       ========================================================= -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="#hero" class="brand-monogram" id="header-monogram">В &amp; А</a>
+      <nav class="site-nav" aria-label="Навигация">
+        <a href="#details">Детали дня</a>
+        <a href="#rsvp" class="site-nav__cta">Анкета</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         1. ПЕРВЫЙ ЭКРАН (HERO) + ЖИВОЙ ТАЙМЕР
+         ========================================================= -->
+    <section id="hero" class="hero">
+      <div class="container">
+        <div class="hero__content">
+          <p class="hero__eyebrow">Приглашение на свадьбу</p>
+          <h1 class="hero__title" id="hero-names">Владислав &amp; Анастасия</h1>
+          <p class="hero__date" id="hero-date"><strong>20 февраля 2027</strong> &bull; 11:30 &middot; Екатеринбург</p>
+
+          <!-- ЖИВОЙ ТАЙМЕР ОБРАТНОГО ОТСЧЕТА -->
+          <div class="countdown-wrap" aria-label="Обратный отсчет до регистрации">
+            <p class="countdown-wrap__caption">До регистрации осталось</p>
+            <div class="countdown-grid" id="countdown-grid">
+              <div class="countdown-card">
+                <span class="countdown-card__value" id="cd-days">00</span>
+                <span class="countdown-card__label" id="cd-days-label">дней</span>
+              </div>
+              <div class="countdown-card">
+                <span class="countdown-card__value" id="cd-hours">00</span>
+                <span class="countdown-card__label" id="cd-hours-label">часов</span>
+              </div>
+              <div class="countdown-card">
+                <span class="countdown-card__value" id="cd-minutes">00</span>
+                <span class="countdown-card__label" id="cd-minutes-label">минут</span>
+              </div>
+              <div class="countdown-card">
+                <span class="countdown-card__value" id="cd-seconds">00</span>
+                <span class="countdown-card__label" id="cd-seconds-label">секунд</span>
+              </div>
+            </div>
+            <div class="countdown-done hidden" id="countdown-done">
+              Этот день настал — с нетерпением ждем встречи!
+            </div>
+          </div>
+
+          <a href="#rsvp" class="btn btn--primary">Подтвердить присутствие</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. БЛОК «ДЕТАЛИ ДНЯ»
+         ========================================================= -->
+    <section id="details" class="section section--bordered">
+      <div class="container">
+        <div class="section__header">
+          <p class="section__eyebrow">20.02.2027 · Екатеринбург</p>
+          <h2 class="section__title">Детали дня</h2>
+          <p class="section__lead">
+            Будем искренне рады разделить этот зимний, теплый и важный для нас день вместе с вами.
+          </p>
+        </div>
+
+        <div class="details-grid">
+          <!-- Карточка 1: Регистрация брака -->
+          <article class="detail-card">
+            <div>
+              <div class="detail-card__top">
+                <span class="detail-card__step">01 · Церемония</span>
+                <span class="status-badge" id="zags-time-badge">11:30</span>
+              </div>
+              <h3 class="detail-card__title">Регистрация брака</h3>
+              <ul class="detail-card__list">
+                <li><strong>Дата:</strong> <span id="zags-date-text">20 февраля 2027</span></li>
+                <li><strong>Время:</strong> <span id="zags-time-text">11:30</span></li>
+                <li><strong>Место:</strong> <span id="zags-name-text">Ленинский отдел ЗАГС г. Екатеринбурга</span></li>
+                <li id="zags-note-item" class="hidden"><strong>Примечание:</strong> <span id="zags-note-text"></span></li>
+              </ul>
+            </div>
+
+            <div class="detail-card__footer">
+              <a
+                id="zags-map-link"
+                href="https://yandex.ru/maps/?text=Ленинский+ЗАГС+Екатеринбург"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--outline btn--sm btn--full"
+              >
+                Открыть в Яндекс Картах
+              </a>
+            </div>
+          </article>
+
+          <!-- Карточка 2: Банкет и баня -->
+          <article class="detail-card">
+            <div>
+              <div class="detail-card__top">
+                <span class="detail-card__step">02 · Празднование</span>
+                <span class="status-badge" id="banquet-status-badge">
+                  <span class="status-badge__dot" aria-hidden="true"></span>
+                  <span id="banquet-status-text">Площадка выбирается</span>
+                </span>
+              </div>
+              <h3 class="detail-card__title">Банкет и баня</h3>
+
+              <!-- Состояние по умолчанию: место выбирается -->
+              <div id="banquet-pending">
+                <p class="detail-card__notice">
+                  Мы сейчас выбираем уютное место для праздничного банкета и бани. Как только утвердим локацию — сразу обновим информацию здесь и сообщим вам лично.
+                </p>
+              </div>
+
+              <!-- Состояние, когда в CONFIG заполнено banquetPlace -->
+              <div id="banquet-confirmed" class="hidden">
+                <ul class="detail-card__list">
+                  <li><strong>Площадка:</strong> <span id="banquet-place-text"></span></li>
+                  <li><strong>Время:</strong> <span id="banquet-time-text"></span></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="detail-card__footer" id="banquet-footer-pending">
+              <span style="font-size: 13px; color: var(--muted);">
+                Ваши ответы в анкете ниже помогут нам учесть пожелания по бане, ночевке и напиткам.
+              </span>
+            </div>
+
+            <div class="detail-card__footer hidden" id="banquet-footer-confirmed">
+              <a
+                id="banquet-map-link"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--outline btn--sm btn--full"
+              >
+                Открыть в Яндекс Картах
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. БЛОК «АНКЕТА ГОСТЯ» (RSVP)
+         ========================================================= -->
+    <section id="rsvp" class="section section--white">
+      <div class="container container--narrow">
+        <div class="section__header">
+          <p class="section__eyebrow">RSVP</p>
+          <h2 class="section__title">Анкета гостя</h2>
+          <div class="deadline-banner" id="rsvp-deadline-banner">
+            Пожалуйста, заполните анкету до конца декабря 2026 года (до 31.12.2026). Просим заполнять отдельно на каждого гостя.
+          </div>
+        </div>
+
+        <!-- ФОРМА -->
+        <form id="rsvp-form" class="rsvp-card form-stack" novalidate>
+          <div id="form-error-banner" class="error-banner hidden" role="alert"></div>
+
+          <!-- 1. Имя и фамилия -->
+          <div class="form-section" id="section-name">
+            <label for="guest-name" class="field-label">
+              1. Имя и фамилия <span class="field-label__req">*</span>
+            </label>
+            <input
+              type="text"
+              id="guest-name"
+              name="name"
+              class="text-input"
+              required
+              autocomplete="name"
+              placeholder="Например: Иван Петров"
+            />
+            <p id="error-name" class="field-error hidden">Пожалуйста, укажите ваши имя и фамилию.</p>
+          </div>
+
+          <!-- 2. Присутствие -->
+          <fieldset class="form-section" id="section-attendance">
+            <legend class="field-label">
+              2. Сможете ли вы присутствовать? <span class="field-label__req">*</span>
+            </legend>
+            <div class="option-grid option-grid--3col">
+              <label class="choice-tile">
+                <input type="radio" name="attendance" value="Точно буду" required class="sr-only" />
+                <span class="choice-tile__box">Точно буду</span>
+              </label>
+              <label class="choice-tile">
+                <input type="radio" name="attendance" value="К сожалению, не смогу" class="sr-only" />
+                <span class="choice-tile__box">К сожалению, не смогу</span>
+              </label>
+              <label class="choice-tile">
+                <input type="radio" name="attendance" value="Смогу ответить позже" class="sr-only" />
+                <span class="choice-tile__box">Смогу ответить позже</span>
+              </label>
+            </div>
+            <p id="error-attendance" class="field-error hidden">Выберите один из вариантов присутствия.</p>
+          </fieldset>
+
+          <!-- УСЛОВНЫЙ БЛОК (3–7): скрывается ТОЛЬКО при выборе «К сожалению, не смогу» -->
+          <div id="conditional-fields" class="form-stack">
+            <hr class="form-divider" />
+
+            <!-- 3. Горячее и особенности питания -->
+            <fieldset class="form-section" id="section-dish">
+              <legend class="field-label">
+                3. Горячее и особенности питания
+              </legend>
+              <p class="field-hint">Выберите предпочтительный вариант горячего блюда:</p>
+              <div class="option-grid option-grid--2col option-grid--5col">
+                <label class="choice-tile">
+                  <input type="radio" name="mainDish" value="Мясо" class="sr-only" />
+                  <span class="choice-tile__box">Мясо</span>
+                </label>
+                <label class="choice-tile">
+                  <input type="radio" name="mainDish" value="Рыба" class="sr-only" />
+                  <span class="choice-tile__box">Рыба</span>
+                </label>
+                <label class="choice-tile">
+                  <input type="radio" name="mainDish" value="Птица" class="sr-only" />
+                  <span class="choice-tile__box">Птица</span>
+                </label>
+                <label class="choice-tile">
+                  <input type="radio" name="mainDish" value="Вегетарианское" class="sr-only" />
+                  <span class="choice-tile__box">Вегетарианское</span>
+                </label>
+                <label class="choice-tile">
+                  <input type="radio" name="mainDish" value="Не принципиально" class="sr-only" />
+                  <span class="choice-tile__box">Не принципиально</span>
+                </label>
+              </div>
+
+              <div style="margin-top: 8px;">
+                <label for="guest-allergies" class="field-hint" style="display: block; margin-bottom: 6px;">
+                  Аллергии или продукты, которые вы не едите (необязательно)
+                </label>
+                <input
+                  type="text"
+                  id="guest-allergies"
+                  name="allergies"
+                  class="text-input"
+                  placeholder="Например: аллергия на орехи, не ем морепродукты"
+                />
+              </div>
+            </fieldset>
+
+            <!-- 4. Предпочтения по алкоголю -->
+            <fieldset class="form-section" id="section-alcohol">
+              <legend class="field-label">4. Предпочтения по алкоголю</legend>
+              <p class="field-hint">Можно выбрать несколько вариантов.</p>
+              <div class="chip-group">
+                <label class="choice-chip">
+                  <input type="checkbox" name="alcohol" value="Игристое сухое (брют)" class="sr-only js-alcohol-item" />
+                  <span class="choice-chip__box">Игристое сухое (брют)</span>
+                </label>
+                <label class="choice-chip">
+                  <input type="checkbox" name="alcohol" value="Игристое полусладкое" class="sr-only js-alcohol-item" />
+                  <span class="choice-chip__box">Игристое полусладкое</span>
+                </label>
+                <label class="choice-chip">
+                  <input type="checkbox" name="alcohol" value="Вино белое сухое" class="sr-only js-alcohol-item" />
+                  <span class="choice-chip__box">Вино белое сухое</span>
+                </label>
+                <label class="choice-chip">
+                  <input type="checkbox" name="alcohol" value="Вино белое полусладкое" class="sr-only js-alcohol-item" />
+                  <span class="choice-chip__box">Вино белое полусладкое</span>
+                </label>
+                <label class="choice-chip">
+                  <input type="checkbox" name="alcohol" value="Вино красное сухое" class="sr-only js-alcohol-item" />
+                  <span class="choice-chip__box">Вино красное сухое</span>
+                </label>
+                <label class="choice-chip">
+                  <input type="checkbox" name="alcohol" value="Вино красное полусладкое" class="sr-only js-alcohol-item" />
+                  <span class="choice-chip__box">Вино красное полусладкое</span>
+                </label>
+                <label class="choice-chip">
+                  <input type="checkbox" name="alcohol" value="Водка" class="sr-only js-alcohol-item" />
+                  <span class="choice-chip__box">Водка</span>
+                </label>
+                <label class="choice-chip">
+                  <input type="checkbox" name="alcohol" value="Виски" class="sr-only js-alcohol-item" />
+                  <span class="choice-chip__box">Виски</span>
+                </label>
+                <label class="choice-chip">
+                  <input type="checkbox" name="alcohol" value="Коньяк" class="sr-only js-alcohol-item" />
+                  <span class="choice-chip__box">Коньяк</span>
+                </label>
+                <label class="choice-chip">
+                  <input type="checkbox" name="alcohol" value="Ром / Джин" class="sr-only js-alcohol-item" />
+                  <span class="choice-chip__box">Ром / Джин</span>
+                </label>
+                <label class="choice-chip">
+                  <input type="checkbox" name="alcohol" value="Пиво / Коктейли" class="sr-only js-alcohol-item" />
+                  <span class="choice-chip__box">Пиво / Коктейли</span>
+                </label>
+                <label class="choice-chip choice-chip--strong">
+                  <input type="checkbox" id="no-alcohol-checkbox" name="alcohol" value="Не пью алкоголь" class="sr-only" />
+                  <span class="choice-chip__box">Не пью алкоголь</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- 5. Безалкогольные напитки -->
+            <fieldset class="form-section" id="section-soft-drinks">
+              <legend class="field-label">5. Безалкогольные напитки</legend>
+              <p class="field-hint">Можно выбрать несколько вариантов.</p>
+              <div class="chip-group">
+                <label class="choice-chip">
+                  <input type="checkbox" name="softDrinks" value="Вода без газа" class="sr-only" />
+                  <span class="choice-chip__box">Вода без газа</span>
+                </label>
+                <label class="choice-chip">
+                  <input type="checkbox" name="softDrinks" value="Вода с газом" class="sr-only" />
+                  <span class="choice-chip__box">Вода с газом</span>
+                </label>
+                <label class="choice-chip">
+                  <input type="checkbox" name="softDrinks" value="Морс / компот" class="sr-only" />
+                  <span class="choice-chip__box">Морс / компот</span>
+                </label>
+                <label class="choice-chip">
+                  <input type="checkbox" name="softDrinks" value="Соки (яблочный, апельсиновый, вишневый, томатный)" class="sr-only" />
+                  <span class="choice-chip__box">Соки (яблочный, апельсиновый, вишневый, томатный)</span>
+                </label>
+                <label class="choice-chip">
+                  <input type="checkbox" name="softDrinks" value="Лимонады / газировка" class="sr-only" />
+                  <span class="choice-chip__box">Лимонады / газировка</span>
+                </label>
+                <label class="choice-chip">
+                  <input type="checkbox" name="softDrinks" value="Безалкогольное вино / пиво" class="sr-only" />
+                  <span class="choice-chip__box">Безалкогольное вино / пиво</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- 6. Баня (обязательный при присутствии) -->
+            <fieldset class="form-section" id="section-banya">
+              <legend class="field-label">
+                6. Пойдете ли вы в баню? <span class="field-label__req">*</span>
+              </legend>
+              <p class="field-hint">Детали и время сообщим, как только определимся с площадкой.</p>
+              <div class="option-grid option-grid--3col">
+                <label class="choice-tile">
+                  <input type="radio" name="banya" value="Да, точно пойду" class="sr-only" />
+                  <span class="choice-tile__box">Да, точно пойду</span>
+                </label>
+                <label class="choice-tile">
+                  <input type="radio" name="banya" value="Пока не уверен(а), решу на месте" class="sr-only" />
+                  <span class="choice-tile__box">Пока не уверен(а), решу на месте</span>
+                </label>
+                <label class="choice-tile">
+                  <input type="radio" name="banya" value="Нет, пропущу" class="sr-only" />
+                  <span class="choice-tile__box">Нет, пропущу</span>
+                </label>
+              </div>
+              <p id="error-banya" class="field-error hidden">Пожалуйста, выберите вариант по бане.</p>
+            </fieldset>
+
+            <!-- 7. Планы на ночевку (обязательный при присутствии, без поля комментария) -->
+            <fieldset class="form-section" id="section-accommodation">
+              <legend class="field-label">
+                7. Где планируете остаться после праздника? <span class="field-label__req">*</span>
+              </legend>
+              <div class="option-grid option-grid--2col">
+                <label class="choice-tile">
+                  <input type="radio" name="accommodation" value="Уеду домой" class="sr-only" />
+                  <span class="choice-tile__box">Уеду домой</span>
+                </label>
+                <label class="choice-tile">
+                  <input type="radio" name="accommodation" value="Хотел(а) бы остаться на ночь на площадке" class="sr-only" />
+                  <span class="choice-tile__box">Хотел(а) бы остаться на ночь на площадке</span>
+                </label>
+                <label class="choice-tile">
+                  <input type="radio" name="accommodation" value="Есть где остаться" class="sr-only" />
+                  <span class="choice-tile__box">Есть где остаться</span>
+                </label>
+                <label class="choice-tile">
+                  <input type="radio" name="accommodation" value="Пока не знаю, решу позже" class="sr-only" />
+                  <span class="choice-tile__box">Пока не знаю, решу позже</span>
+                </label>
+              </div>
+              <p id="error-accommodation" class="field-error hidden">Пожалуйста, выберите вариант по ночевке.</p>
+            </fieldset>
+          </div>
+
+          <hr class="form-divider" />
+
+          <!-- Кнопка отправки -->
+          <div>
+            <button type="submit" id="submit-btn" class="btn btn--primary btn--full">
+              Отправить ответ
+            </button>
+          </div>
+        </form>
+
+        <!-- ЭКРАН БЛАГОДАРНОСТИ -->
+        <div id="thank-you-screen" class="rsvp-card thank-you hidden">
+          <div class="thank-you__check" aria-hidden="true">&#10003;</div>
+          <h3 id="thank-you-title" class="thank-you__title">Спасибо за ответ!</h3>
+          <p id="thank-you-text" class="thank-you__text">
+            Мы получили ваши ответы и учтем все пожелания. До встречи 20 февраля 2027 года!
+          </p>
+
+          <div id="demo-badge" class="demo-pill hidden">Демо-режим (SCRIPT_URL не задан)</div>
+
+          <!-- Структурированная сводка ответов -->
+          <div class="summary-card">
+            <p class="summary-card__title">Ваши ответы</p>
+            <dl id="summary-list" class="summary-list"></dl>
+          </div>
+
+          <!-- JSON-превью для Google Таблицы -->
+          <details id="json-details" class="json-details">
+            <summary>Данные для Google Таблицы (JSON)</summary>
+            <pre id="json-output" class="json-details__pre"></pre>
+            <div class="json-details__actions">
+              <button type="button" id="copy-json-btn" class="link-btn">Скопировать JSON</button>
+              <span id="copy-status" class="copy-status"></span>
+            </div>
+          </details>
+
+          <button type="button" id="reset-btn" class="btn btn--outline">
+            Заполнить еще на одного гостя
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       4. ПОДВАЛ
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="site-footer__text" id="footer-text">Владислав &amp; Анастасия · 20.02.2027 · Екатеринбург</p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       СКРИПТ: НАСТРОЙКИ, ЖИВОЙ ТАЙМЕР И ЛОГИКА АНКЕТЫ
+       ========================================================= -->
+  <script>
+    /**
+     * =========================================================
+     * ЕДИНЫЙ БЛОК НАСТРОЕК (CONFIG)
+     * Все данные свадьбы и ссылка на Google Apps Script — здесь.
+     * =========================================================
+     */
+    const CONFIG = {
+      groomName: 'Владислав',
+      brideName: 'Анастасия',
+      weddingDateDisplay: '20 февраля 2027',
+      weddingTimeDisplay: '11:30',
+      weddingDateISO: '2027-02-20T11:30:00+05:00',
+      city: 'Екатеринбург',
+
+      // Карточка 1: ЗАГС
+      zagsName: 'Ленинский отдел ЗАГС г. Екатеринбурга',
+      zagsAddress: 'г. Екатеринбург, Ленинский район',
+      zagsTime: '11:30',
+      zagsNote: '',
+      zagsMapUrl: 'https://yandex.ru/maps/?text=%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9+%D0%97%D0%90%D0%93%D0%A1+%D0%95%D0%BA%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B1%D1%83%D1%80%D0%B3',
+
+      // Карточка 2: Банкет и баня (заполните, когда утвердите площадку)
+      banquetPlace: '',
+      banquetTime: '',
+      banquetMapUrl: '',
+
+      // Дедлайн анкеты
+      rsvpDeadline: 'до конца декабря 2026 года (до 31.12.2026)',
+
+      // Ссылка на веб-приложение Google Apps Script (пусто = демо-режим)
+      SCRIPT_URL: ''
+    };
+
+    /* =========================================================
+       1. ЖИВОЙ ТАЙМЕР ОБРАТНОГО ОТСЧЕТА (ИЗОЛИРОВАННЫЙ ЗАПУСК)
+       Запускается самым первым, чтобы никакая ошибка ниже
+       не могла остановить отсчет времени.
+       ========================================================= */
+    try {
+      (function initLiveCountdown() {
+        const gridEl = document.getElementById('countdown-grid');
+        const doneEl = document.getElementById('countdown-done');
+        const daysEl = document.getElementById('cd-days');
+        const hoursEl = document.getElementById('cd-hours');
+        const minutesEl = document.getElementById('cd-minutes');
+        const secondsEl = document.getElementById('cd-seconds');
+        const daysLbl = document.getElementById('cd-days-label');
+        const hoursLbl = document.getElementById('cd-hours-label');
+        const minutesLbl = document.getElementById('cd-minutes-label');
+        const secondsLbl = document.getElementById('cd-seconds-label');
+
+        if (!gridEl || !daysEl || !hoursEl || !minutesEl || !secondsEl) {
+          return;
+        }
+
+        // Безопасный парсинг даты с резервным UTC-временем (11:30 UTC+5 = 06:30 UTC)
+        let targetTimestamp = Date.parse(CONFIG.weddingDateISO);
+        if (isNaN(targetTimestamp)) {
+          targetTimestamp = Date.UTC(2027, 1, 20, 6, 30, 0);
+        }
+
+        function pluralize(num, forms) {
+          const n = Math.abs(num) % 100;
+          const n1 = n % 10;
+          if (n > 10 && n < 20) return forms[2];
+          if (n1 > 1 && n1 < 5) return forms[1];
+          if (n1 === 1) return forms[0];
+          return forms[2];
+        }
+
+        function updateCountdown() {
+          const diff = targetTimestamp - Date.now();
+
+          if (diff <= 0) {
+            gridEl.classList.add('hidden');
+            if (doneEl) doneEl.classList.remove('hidden');
+            return;
+          }
+
+          const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+          const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+          const minutes = Math.floor((diff / (1000 * 60)) % 60);
+          const seconds = Math.floor((diff / 1000) % 60);
+
+          daysEl.textContent = String(days);
+          hoursEl.textContent = String(hours).padStart(2, '0');
+          minutesEl.textContent = String(minutes).padStart(2, '0');
+          secondsEl.textContent = String(seconds).padStart(2, '0');
+
+          if (daysLbl) daysLbl.textContent = pluralize(days, ['день', 'дня', 'дней']);
+          if (hoursLbl) hoursLbl.textContent = pluralize(hours, ['час', 'часа', 'часов']);
+          if (minutesLbl) minutesLbl.textContent = pluralize(minutes, ['минута', 'минуты', 'минут']);
+          if (secondsLbl) secondsLbl.textContent = pluralize(seconds, ['секунда', 'секунды', 'секунд']);
+        }
+
+        // Мгновенный первый рендер без задержки в 1 секунду
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+      })();
+    } catch (err) {
+      console.error('Ошибка инициализации таймера:', err);
+    }
+
+    /* =========================================================
+       2. ПРИМЕНЕНИЕ CONFIG И ЛОГИКА АНКЕТЫ
+       ========================================================= */
+    try {
+      (function initPageAndForm() {
+        function setText(id, text) {
+          const el = document.getElementById(id);
+          if (el && text !== undefined && text !== null) {
+            el.textContent = text;
+          }
+        }
+
+        // Применяем настройки из CONFIG
+        const coupleFull = CONFIG.groomName + ' & ' + CONFIG.brideName;
+        const monogram = CONFIG.groomName.charAt(0) + ' & ' + CONFIG.brideName.charAt(0);
+        document.title = coupleFull + ' — Приглашение на свадьбу';
+
+        setText('header-monogram', monogram);
+        setText('hero-names', coupleFull);
+        setText('footer-text', coupleFull + ' · 20.02.2027 · ' + CONFIG.city);
+
+        const heroDateEl = document.getElementById('hero-date');
+        if (heroDateEl) {
+          heroDateEl.innerHTML =
+            '<strong>' + CONFIG.weddingDateDisplay + '</strong> &bull; ' +
+            CONFIG.weddingTimeDisplay + ' &middot; ' + CONFIG.city;
+        }
+
+        // Карточка ЗАГСа
+        setText('zags-date-text', CONFIG.weddingDateDisplay);
+        setText('zags-time-text', CONFIG.zagsTime);
+        setText('zags-time-badge', CONFIG.zagsTime);
+        setText('zags-name-text', CONFIG.zagsName);
+
+        const zagsNoteItem = document.getElementById('zags-note-item');
+        if (CONFIG.zagsNote && CONFIG.zagsNote.trim() && zagsNoteItem) {
+          setText('zags-note-text', CONFIG.zagsNote.trim());
+          zagsNoteItem.classList.remove('hidden');
+        }
+
+        const zagsMapLink = document.getElementById('zags-map-link');
+        if (zagsMapLink && CONFIG.zagsMapUrl) {
+          zagsMapLink.href = CONFIG.zagsMapUrl;
+        }
+
+        // Карточка банкета и бани
+        const hasBanquet = Boolean(CONFIG.banquetPlace && CONFIG.banquetPlace.trim());
+        const banquetPending = document.getElementById('banquet-pending');
+        const banquetConfirmed = document.getElementById('banquet-confirmed');
+        const banquetFooterPending = document.getElementById('banquet-footer-pending');
+        const banquetFooterConfirmed = document.getElementById('banquet-footer-confirmed');
+        const banquetStatusText = document.getElementById('banquet-status-text');
+        const banquetMapLink = document.getElementById('banquet-map-link');
+
+        if (hasBanquet) {
+          if (banquetPending) banquetPending.classList.add('hidden');
+          if (banquetConfirmed) banquetConfirmed.classList.remove('hidden');
+          if (banquetFooterPending) banquetFooterPending.classList.add('hidden');
+          if (banquetStatusText) banquetStatusText.textContent = CONFIG.banquetTime || 'Площадка выбрана';
+          setText('banquet-place-text', CONFIG.banquetPlace);
+          setText('banquet-time-text', CONFIG.banquetTime || 'Уточняется');
+
+          if (CONFIG.banquetMapUrl && banquetMapLink && banquetFooterConfirmed) {
+            banquetMapLink.href = CONFIG.banquetMapUrl;
+            banquetFooterConfirmed.classList.remove('hidden');
+          }
+        }
+
+        // Дедлайн
+        setText(
+          'rsvp-deadline-banner',
+          'Пожалуйста, заполните анкету ' + CONFIG.rsvpDeadline + '. Просим заполнять отдельно на каждого гостя.'
+        );
+
+        // Элементы формы
+        const form = document.getElementById('rsvp-form');
+        const conditionalFields = document.getElementById('conditional-fields');
+        const errorBanner = document.getElementById('form-error-banner');
+        const submitBtn = document.getElementById('submit-btn');
+        const thankYouScreen = document.getElementById('thank-you-screen');
+        const demoBadge = document.getElementById('demo-badge');
+        const summaryList = document.getElementById('summary-list');
+        const jsonOutput = document.getElementById('json-output');
+        const copyJsonBtn = document.getElementById('copy-json-btn');
+        const copyStatus = document.getElementById('copy-status');
+        const resetBtn = document.getElementById('reset-btn');
+        const nameInput = document.getElementById('guest-name');
+        const noAlcoholCheckbox = document.getElementById('no-alcohol-checkbox');
+        const alcoholItems = Array.from(document.querySelectorAll('.js-alcohol-item'));
+
+        if (!form) return;
+
+        let lastPayload = null;
+
+        function showSectionError(sectionId, errorId) {
+          const sec = document.getElementById(sectionId);
+          const err = document.getElementById(errorId);
+          if (sec) sec.classList.add('form-section--error');
+          if (err) err.classList.remove('hidden');
+        }
+
+        function clearSectionError(sectionId, errorId) {
+          const sec = document.getElementById(sectionId);
+          const err = document.getElementById(errorId);
+          if (sec) sec.classList.remove('form-section--error');
+          if (err) err.classList.add('hidden');
+        }
+
+        function clearAllErrors() {
+          if (errorBanner) {
+            errorBanner.textContent = '';
+            errorBanner.classList.add('hidden');
+          }
+          clearSectionError('section-name', 'error-name');
+          clearSectionError('section-attendance', 'error-attendance');
+          clearSectionError('section-banya', 'error-banya');
+          clearSectionError('section-accommodation', 'error-accommodation');
+        }
+
+        // Условное скрытие вопросов 3–7 ТОЛЬКО при выборе «К сожалению, не смогу»
+        function syncAttendanceUI() {
+          const selected = form.querySelector('input[name="attendance"]:checked');
+          const isDeclined = Boolean(selected && selected.value === 'К сожалению, не смогу');
+          if (conditionalFields) {
+            conditionalFields.classList.toggle('hidden', isDeclined);
+          }
+          if (isDeclined) {
+            clearSectionError('section-banya', 'error-banya');
+            clearSectionError('section-accommodation', 'error-accommodation');
+          }
+        }
+
+        form.querySelectorAll('input[name="attendance"]').forEach(function (radio) {
+          radio.addEventListener('change', function () {
+            clearSectionError('section-attendance', 'error-attendance');
+            syncAttendanceUI();
+          });
+        });
+
+        // Взаимоисключение «Не пью алкоголь» и остальных позиций
+        if (noAlcoholCheckbox) {
+          noAlcoholCheckbox.addEventListener('change', function () {
+            if (noAlcoholCheckbox.checked) {
+              alcoholItems.forEach(function (item) {
+                item.checked = false;
+              });
+            }
+          });
+        }
+
+        alcoholItems.forEach(function (item) {
+          item.addEventListener('change', function () {
+            if (item.checked && noAlcoholCheckbox) {
+              noAlcoholCheckbox.checked = false;
+            }
+          });
+        });
+
+        // Сброс ошибок при вводе/выборе
+        if (nameInput) {
+          nameInput.addEventListener('input', function () {
+            clearSectionError('section-name', 'error-name');
+          });
+        }
+
+        form.querySelectorAll('input[name="banya"]').forEach(function (radio) {
+          radio.addEventListener('change', function () {
+            clearSectionError('section-banya', 'error-banya');
+          });
+        });
+
+        form.querySelectorAll('input[name="accommodation"]').forEach(function (radio) {
+          radio.addEventListener('change', function () {
+            clearSectionError('section-accommodation', 'error-accommodation');
+          });
+        });
+
+        // Валидация формы
+        function validateForm() {
+          clearAllErrors();
+          let firstInvalidEl = null;
+
+          const nameVal = nameInput ? nameInput.value.trim() : '';
+          if (!nameVal) {
+            showSectionError('section-name', 'error-name');
+            firstInvalidEl = firstInvalidEl || document.getElementById('section-name');
+          }
+
+          const attendanceEl = form.querySelector('input[name="attendance"]:checked');
+          const attendanceVal = attendanceEl ? attendanceEl.value : '';
+          if (!attendanceVal) {
+            showSectionError('section-attendance', 'error-attendance');
+            firstInvalidEl = firstInvalidEl || document.getElementById('section-attendance');
+          }
+
+          const isDeclined = attendanceVal === 'К сожалению, не смогу';
+          if (!isDeclined) {
+            const banyaEl = form.querySelector('input[name="banya"]:checked');
+            if (!banyaEl) {
+              showSectionError('section-banya', 'error-banya');
+              firstInvalidEl = firstInvalidEl || document.getElementById('section-banya');
+            }
+
+            const accommodationEl = form.querySelector('input[name="accommodation"]:checked');
+            if (!accommodationEl) {
+              showSectionError('section-accommodation', 'error-accommodation');
+              firstInvalidEl = firstInvalidEl || document.getElementById('section-accommodation');
+            }
+          }
+
+          if (firstInvalidEl) {
+            if (errorBanner) {
+              errorBanner.textContent = 'Пожалуйста, заполните обязательные поля, отмеченные красным.';
+              errorBanner.classList.remove('hidden');
+            }
+            firstInvalidEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return false;
+          }
+
+          return true;
+        }
+
+        // Сбор данных формы (без детей и без комментария по ночевке)
+        function collectData() {
+          const name = nameInput ? nameInput.value.trim() : '';
+          const attendanceEl = form.querySelector('input[name="attendance"]:checked');
+          const attendance = attendanceEl ? attendanceEl.value : '';
+          const isDeclined = attendance === 'К сожалению, не смогу';
+
+          if (isDeclined) {
+            return {
+              timestamp: new Date().toLocaleString('ru-RU'),
+              name: name,
+              attendance: attendance,
+              mainDish: '—',
+              allergies: '—',
+              alcohol: '—',
+              softDrinks: '—',
+              banya: '—',
+              accommodation: '—'
+            };
+          }
+
+          const dishEl = form.querySelector('input[name="mainDish"]:checked');
+          const allergiesEl = document.getElementById('guest-allergies');
+          const banyaEl = form.querySelector('input[name="banya"]:checked');
+          const accommodationEl = form.querySelector('input[name="accommodation"]:checked');
+
+          const alcoholList = Array.from(form.querySelectorAll('input[name="alcohol"]:checked'))
+            .map(function (el) { return el.value; });
+          const softList = Array.from(form.querySelectorAll('input[name="softDrinks"]:checked'))
+            .map(function (el) { return el.value; });
+
+          return {
+            timestamp: new Date().toLocaleString('ru-RU'),
+            name: name,
+            attendance: attendance,
+            mainDish: dishEl ? dishEl.value : 'Не выбрано',
+            allergies: allergiesEl && allergiesEl.value.trim() ? allergiesEl.value.trim() : 'Нет',
+            alcohol: alcoholList.length ? alcoholList.join(', ') : 'Не указано',
+            softDrinks: softList.length ? softList.join(', ') : 'Не указано',
+            banya: banyaEl ? banyaEl.value : 'Не указано',
+            accommodation: accommodationEl ? accommodationEl.value : 'Не указано'
+          };
+        }
+
+        // Отрисовка сводки на экране благодарности
+        function renderSummary(payload) {
+          if (!summaryList) return;
+          const labels = [
+            ['name', 'Имя и фамилия'],
+            ['attendance', 'Присутствие'],
+            ['mainDish', 'Горячее блюдо'],
+            ['allergies', 'Аллергии и особенности'],
+            ['alcohol', 'Алкоголь'],
+            ['softDrinks', 'Безалкогольные напитки'],
+            ['banya', 'Баня'],
+            ['accommodation', 'Планы на ночевку']
+          ];
+
+          summaryList.innerHTML = '';
+          labels.forEach(function (pair) {
+            const key = pair[0];
+            const label = pair[1];
+            const wrapper = document.createElement('div');
+            wrapper.className = 'summary-list__item';
+
+            const dt = document.createElement('dt');
+            dt.textContent = label;
+
+            const dd = document.createElement('dd');
+            dd.textContent = payload[key] || '—';
+
+            wrapper.appendChild(dt);
+            wrapper.appendChild(dd);
+            summaryList.appendChild(wrapper);
+          });
+        }
+
+        function showThankYou(payload, isDemo) {
+          lastPayload = payload;
+          const firstName = payload.name.split(' ')[0] || payload.name;
+          setText('thank-you-title', 'Спасибо, ' + firstName + '!');
+
+          if (payload.attendance === 'К сожалению, не смогу') {
+            setText(
+              'thank-you-text',
+              'Очень жаль, что не получится быть с нами в этот день. Спасибо, что предупредили заранее!'
+            );
+          } else {
+            setText(
+              'thank-you-text',
+              'Мы получили ваши ответы и учтем все пожелания. До встречи 20 февраля 2027 года!'
+            );
+          }
+
+          if (demoBadge) {
+            demoBadge.classList.toggle('hidden', !isDemo);
+          }
+
+          renderSummary(payload);
+
+          if (jsonOutput) {
+            jsonOutput.textContent = JSON.stringify(payload, null, 2);
+          }
+
+          form.classList.add('hidden');
+          if (thankYouScreen) {
+            thankYouScreen.classList.remove('hidden');
+            thankYouScreen.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+
+        // Отправка формы
+        form.addEventListener('submit', async function (event) {
+          event.preventDefault();
+          if (!validateForm()) return;
+
+          const payload = collectData();
+
+          // Демо-режим, если SCRIPT_URL не указан
+          if (!CONFIG.SCRIPT_URL || !CONFIG.SCRIPT_URL.trim()) {
+            showThankYou(payload, true);
+            return;
+          }
+
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Отправляем...';
+          }
+
+          try {
+            await fetch(CONFIG.SCRIPT_URL.trim(), {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(payload)
+            });
+            showThankYou(payload, false);
+          } catch (error) {
+            if (errorBanner) {
+              errorBanner.textContent = 'Не удалось отправить ответ. Проверьте подключение к интернету и попробуйте еще раз.';
+              errorBanner.classList.remove('hidden');
+              errorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          } finally {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = 'Отправить ответ';
+            }
+          }
+        });
+
+        // Копирование JSON в буфер обмена
+        if (copyJsonBtn) {
+          copyJsonBtn.addEventListener('click', function () {
+            if (!lastPayload) return;
+            const text = JSON.stringify(lastPayload, null, 2);
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.setAttribute('readonly', '');
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+              document.execCommand('copy');
+              if (copyStatus) copyStatus.textContent = 'Скопировано!';
+            } catch (e) {
+              if (copyStatus) copyStatus.textContent = 'Не удалось скопировать';
+            }
+            document.body.removeChild(textarea);
+            setTimeout(function () {
+              if (copyStatus) copyStatus.textContent = '';
+            }, 2500);
+          });
+        }
+
+        // Сброс формы для заполнения на еще одного гостя
+        if (resetBtn) {
+          resetBtn.addEventListener('click', function () {
+            form.reset();
+            clearAllErrors();
+            syncAttendanceUI();
+            if (thankYouScreen) thankYouScreen.classList.add('hidden');
+            form.classList.remove('hidden');
+            form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }
+      })();
+    } catch (err) {
+      console.error('Ошибка инициализации страницы:', err);
+    }
+  </script>
+</body>
+</html>
