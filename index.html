@@ -31,6 +31,7 @@
       --radius-card: 20px;
       --radius-input: 13px;
       --radius-pill: 999px;
+      --header-height: 58px;
       --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
       --font-sans: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --transition: 240ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -49,14 +50,21 @@
 
     body {
       margin: 0;
-      padding: 0;
+      padding: var(--header-height) 0 0;
       background-color: var(--bg);
       color: var(--text);
       font-family: var(--font-sans);
       font-size: 14.5px;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+    }
+
+    main {
+      overflow-x: clip;
+    }
+
+    section[id] {
+      scroll-margin-top: calc(var(--header-height) + 8px);
     }
 
     a {
@@ -122,7 +130,7 @@
       opacity: 0.75;
     }
 
-    /* Поэтапное появление первого экрана (работает и на мобильных) */
+    /* Поэтапное появление первого экрана */
     @keyframes heroFadeUp {
       from {
         opacity: 0;
@@ -160,16 +168,21 @@
     }
 
     /* =========================================================
-       ВЕРХНЯЯ НАВИГАЦИЯ + ПРОГРЕСС-БАР ПРОКРУТКИ
+       ВЕРХНЯЯ НАВИГАЦИЯ (ФИКСИРОВАННАЯ ДЛЯ СТАБИЛЬНОСТИ НА iOS)
        ========================================================= */
     .site-header {
-      position: sticky;
+      position: fixed;
       top: 0;
-      z-index: 40;
-      background-color: rgba(250, 247, 242, 0.88);
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 50;
+      background-color: rgba(250, 247, 242, 0.94);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
+      transform: translate3d(0, 0, 0);
+      -webkit-transform: translate3d(0, 0, 0);
     }
 
     .scroll-progress {
@@ -187,7 +200,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 58px;
+      height: var(--header-height);
       gap: 12px;
     }
 
@@ -273,7 +286,6 @@
       box-shadow: 0 10px 26px rgba(153, 119, 74, 0.28);
     }
 
-    /* Деликатный световой блик — красиво виден и на телефоне */
     .btn--primary::after {
       content: "";
       position: absolute;
@@ -336,7 +348,7 @@
       font-size: 11px;
     }
 
-    /* Волна при касании (ripple) на мобильных и ПК */
+    /* Волна при касании (ripple) */
     .touch-ripple {
       position: absolute;
       border-radius: 50%;
@@ -425,7 +437,6 @@
       font-weight: 600;
     }
 
-    /* Снимок Polaroid с мягким парением (работает на мобильных) */
     @keyframes polaroidFloat {
       0%, 100% {
         transform: translateY(0px) rotate(-1.5deg);
@@ -557,7 +568,6 @@
       color: var(--text);
     }
 
-    /* Подсказка «Листайте вниз» для мобильных */
     .scroll-cue {
       display: inline-flex;
       flex-direction: column;
@@ -751,7 +761,7 @@
     }
 
     /* =========================================================
-       3. АНКЕТА ГОСТЯ (RSVP) — МЯГКАЯ КРЕМОВАЯ ПЛАШКА ВМЕСТО ЧЁРНОЙ
+       3. АНКЕТА ГОСТЯ (RSVP)
        ========================================================= */
     .deadline-banner {
       display: inline-flex;
@@ -846,7 +856,7 @@
       box-shadow: 0 0 0 3px rgba(176, 142, 95, 0.18);
     }
 
-    /* Кликабельные плитки (radio и checkbox) — золотой акцент вместо чёрного */
+    /* Кликабельные плитки (radio и checkbox) */
     .option-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -1381,14 +1391,12 @@
               </div>
               <h3 class="detail-card__title">Место празднования</h3>
 
-              <!-- Состояние по умолчанию: место выбирается -->
               <div id="banquet-pending">
                 <p class="detail-card__notice">
                   Мы сейчас выбираем уютное место для нашего праздника. Как только утвердим локацию — сразу обновим информацию здесь и обязательно сообщим вам лично.
                 </p>
               </div>
 
-              <!-- Состояние, когда в CONFIG заполнено banquetPlace -->
               <div id="banquet-confirmed" class="hidden">
                 <ul class="detail-card__list">
                   <li><strong>Площадка:</strong> <span id="banquet-place-text"></span></li>
@@ -1475,11 +1483,11 @@
             <p id="error-attendance" class="field-error hidden">Выберите один из вариантов присутствия.</p>
           </fieldset>
 
-          <!-- УСЛОВНЫЙ БЛОК (3–7): скрывается ТОЛЬКО при выборе «К сожалению, не смогу» -->
+          <!-- УСЛОВНЫЙ БЛОК (3–7) -->
           <div id="conditional-fields" class="form-stack">
             <hr class="form-divider" />
 
-            <!-- 3. Горячее и особенности питания (МНОЖЕСТВЕННЫЙ ВЫБОР) -->
+            <!-- 3. Горячее и особенности питания -->
             <fieldset class="form-section" id="section-dish">
               <legend class="field-label">
                 3. Горячее и особенности питания
@@ -1680,7 +1688,6 @@
 
           <div id="demo-badge" class="demo-pill hidden">Демо-режим (SCRIPT_URL не задан)</div>
 
-          <!-- Структурированная сводка ответов -->
           <div class="summary-card">
             <p class="summary-card__title">Ваши ответы</p>
             <dl id="summary-list" class="summary-list"></dl>
@@ -2202,7 +2209,6 @@
           });
         });
 
-        // Взаимоисключение для «Не принципиально» в горячем
         if (anyDishCheckbox) {
           anyDishCheckbox.addEventListener('change', function () {
             if (anyDishCheckbox.checked) {
@@ -2219,7 +2225,6 @@
           });
         });
 
-        // Взаимоисключение для «Не пью алкоголь»
         if (noAlcoholCheckbox) {
           noAlcoholCheckbox.addEventListener('change', function () {
             if (noAlcoholCheckbox.checked) {
